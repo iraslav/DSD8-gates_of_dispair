@@ -1,0 +1,72 @@
+VIDEO GUIDELINES (DSD-8 project)
+================================
+
+Agreed format (group + teacher)
+------------------------------
+1. Format: A PowerPoint (PPT) presentation explained part-by-part by the group members.
+   - Each slide/section is narrated by one of the 3 group members.
+   - PPT occupies the main (large) area of the frame.
+
+2. Webcam / presenter video placement:
+   - Presenter video is placed in the LOWER-LEFT corner of the PPT video.
+   - Shape: square OR circular (circular is preferred for a modern look; square is acceptable).
+   - Size: roughly 1/6 to 1/5 of the frame width; must not cover slide content, titles, or diagrams.
+   - Keep the webcam frame on screen for the whole video (consistent position; do not jump around).
+
+3. Duration target: ~10 minutes, self-explanatory (teacher grades on clarity, not length).
+
+4. Quality bar: "video should be good" — clean audio, readable slides, no shaky webcam, no background noise.
+
+Freehand / unique touches (teacher approved)
+-------------------------------------------
+- Teacher gave freehand to try any unique idea, as long as the video stays good and self-explanatory.
+- Allowed unique elements (pick 1-2, don't overload):
+  * Picture-in-picture live GTKWave waveform next to the presenter while explaining the MAC timing.
+  * Animated block diagram of the CPU + NN accelerator (build-up animation, not static).
+  * Split-screen: PPT on top, live terminal (make bench / make waveform) on bottom during the demo section.
+  * Circular webcam with a thin colored border matching the slide theme.
+  * Chapter markers / timestamps in the YouTube description for each part.
+  * Subtitles/captions (recommended for accessibility and grading).
+- Avoid: excessive transitions, loud background music, memes, or anything that distracts from the technical content.
+
+Content structure (10 min, 3 students)
+-------------------------------------
+- 0:00-1:00  Intro & motivation — team + title + problem statement (Student 1).
+- 1:00-2:30  Architecture — CPU + NN accelerator + I/O bus block diagram (Student 1).
+- 2:30-4:00  ISA & toolchain — assembler, golden simulators, conformance traces (Student 2).
+- 4:00-5:30  NN accelerator deep-dive — MAC, zero-skip, 24-bit acc, requant, LUT, ports (Student 2).
+- 5:30-7:00  Verification — unit benches, conformance, GTKWave waveform (Student 3).
+- 7:00-8:30  Results & benchmarks — accuracy, speedups, CNN extension (Student 3).
+- 8:30-9:30  Live demo — make waveform / make bench / LED output (all, narrated).
+- 9:30-10:00 Conclusion, per-student contributions, Q&A invite (all).
+
+Self-explanatory rules (teacher grades clarity)
+----------------------------------------------
+- Define every acronym on first use (MAC, RTL, VCD, LUT, FSM, ISA, CNN, MLP).
+- Show, don't just tell: screenshots of GTKWave, bench.md tables, LED output.
+- One idea per slide; large fonts (>= 24pt body, >= 36pt titles).
+- High-contrast theme; avoid cluttered diagrams.
+- Narrate what is on screen; never say "as you can see" without pointing.
+
+Audio / video production checklist
+----------------------------------
+- Record in a quiet room; use a decent mic (lapel or headset) — not laptop mic if avoidable.
+- Webcam at eye level, good front lighting, neutral background.
+- Resolution: 1080p minimum; 16:9 aspect ratio.
+- Export: MP4 (H.264), 30 fps, audio AAC 128kbps+.
+- Do a full dry-run recording and review before final take.
+- Add captions/subtitles (auto + manual correction).
+
+Recording layout checklist
+-------------------------
+- [ ] PPT in main area, full frame.
+- [ ] Webcam PiP in lower-left, square or circular.
+- [ ] Webcam does not overlap slide text/diagrams.
+- [ ] Audio levels consistent across all 3 speakers.
+- [ ] Slide transitions smooth, not flashy.
+- [ ] Final video ~10 min, not over 11 min.
+
+Reference
+---------
+- See VIDEO_REFERENCE_LINKS.md for similar student project presentation videos.
+- Project facts/numbers: README.md (verified results table, benchmarks, ISA, I/O map).
