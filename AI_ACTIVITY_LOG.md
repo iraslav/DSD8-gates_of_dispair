@@ -67,3 +67,10 @@ Entry 006 — 2026-12-01 (verification)
 - Verified original repo RTL UNCHANGED (git diff rtl/ = 0). Original instr_memory.v keeps simulation-only $value$plusargs.
 - `make all` passes: Verilator lint clean + 13/13 unit + 2/2 conformance.
 - GDS-II metrics from final/metrics.json: magic__drc_error__count=0, klayout__drc_error__count=0, route__drc_errors=0, design__lvs_error__count=0, antenna__violating__nets=0; die area ~322,141 um^2; 62,944 instances.
+
+Entry 007 — 2026-12-01 (README + push)
+- Pasted readme-updates package `DSD8_README_Update.zip` (from ~/Downloads) into dsd folder: extracted `gate_level/`, `doc/images/`, `doc/schematics/`, `README.md`. Project README.md == zip README.md.
+- Noted `.gitignore` excludes `doc/` (and `gate_level/`/`gds/` are untracked-but-not-ignored); README references doc/* which won't push unless `.gitignore` is adjusted. (Not changed.)
+- Added README section "## 17. GDS-II (RTL-to-GDS) ASIC Implementation" documenting latest GDS-II work (Nix+LibreLane 3.0.17, sky130A, synthesis-only instr_memory patch, 80/80, Antenna/LVS/DRC passed, params, artifacts, `scripts/run_gds.sh`, lessons).
+- Verified `make all` green. Original RTL unchanged.
+- Pushed to origin/main (user profile repo hamadbijarani/DSD8-gates_of_dispair): staged README, gds/dsd8/config.json, gds/dsd8/synth, gds/dsd8/final_gds (19MB GDS + metrics), gate_level/, scripts/run_gds.sh, video_guidelines.txt, VIDEO_REFERENCE_LINKS.md, AI_ACTIVITY_LOG.md. Excluded generated gds runs + smoke + doc (gitignored). Merged remote main (--allow-unrelated-histories, -X ours). Push `efacfb8..9a6ec55 main->main`. Did NOT push `ALL_SESSIONS_CHAT_HISTORY.md`.
