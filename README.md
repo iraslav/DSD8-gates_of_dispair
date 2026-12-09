@@ -121,16 +121,16 @@ The CPU's I/O bus (`io_port`, `io_wdata`, `io_rd`, `io_wr`) runs across the shee
 
 ## 1. Introduction
 
-Processor correctness cannot be established by inspecting waveforms alone; it requires systematic verification. This project therefore treats processor design as two equally weighted problems:
+Designing a processor is only half the task; demonstrating correctness requires systematic verification. Waveform inspection alone is insufficient. DSD-8 therefore addresses two equally important objectives:
 
-1. **Build** a machine that implements a frozen instruction set exactly.
-2. **Prove** that it does. Run the same program on the design and on an independent reference model, print one line per retired instruction from each, and compare. The first line that differs identifies the faulty instruction and the cycle on which it went wrong.
+1. **Implementation.** Build a machine that implements a frozen instruction set exactly.
+2. **Verification.** Prove correctness. Execute identical programs on DSD-8 and on an independent reference model, record one retire-trace line per retired instruction from each, and compare. The first mismatched line identifies the faulty instruction and the cycle on which it occurred.
 
 DSD-8 is deliberately small:
 
-- sixteen opcodes in five 16-bit instruction formats;
-- four condition flags (Z, N, C, V);
-- no multiply, stack or add-immediate.
+- **16** opcodes in **5** 16-bit instruction formats;
+- four condition flags, **Z**, **N**, **C**, and **V**;
+- no hardware multiply, stack, or add-immediate operation.
 
 ### Instruction-set summary (frozen)
 
