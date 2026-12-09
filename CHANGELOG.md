@@ -107,3 +107,4 @@ Newest entries at the bottom. One row per file change, with the reason.
 | 2026-12-09 | `README.md` | Plain-language overview, novelty, baseline vs add-on, module section moved after the introduction, clickable module pictures, notation and decoded formats, memory budget, GTKWave, netlist, who-wrote-what, measured numbers | Instructor feedback |
 | 2026-12-09 | `rtl/*.v`, `nn/gen_lut.py` | Owner comment at the top of every RTL file | Code ownership visible per file |
 | 2026-12-09 | `Makefile`, `scripts/lint.sh`, `.github/workflows/ci.yml` | `input_demo`, `random`, `gl`, `figures` targets; lint both board tops; CI job "18 testbenches" | Consistency |
+| 2026-12-10 | Re-verified instructor discussion `DSD8-gates_of_dispair/discussions/10` | Figures `Figure N` + `(see Figure N)`, `Figure N.` captions contiguous; MAC + NN engine; Yosys applied; coherent story; `make all`. |
