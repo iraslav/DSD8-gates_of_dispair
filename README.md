@@ -16,7 +16,6 @@
 
 <p align="center">
   <a href="https://hamadbijarani.github.io/projects/sem-7/dsd8-processor.html"><b>Project website</b></a> ·
-  <a href="https://www.youtube.com/watch?v=9fCVmxet57M"><b>Project video</b></a> ·
   <a href="doc/schematics/DSD8_System_Schematic_A2.pdf"><b>Schematic (PDF)</b></a> ·
   <a href="doc/schematics/DSD8_Gate_Level_Schematics.pdf"><b>Gate-level schematics (PDF)</b></a> ·
   <a href="https://gitdiagram.com/iraslav/DSD8-gates_of_dispair"><b>Interactive repository diagram (GitDiagram)</b></a> ·
@@ -127,7 +126,7 @@ The CPU's I/O bus (`io_port`, `io_wdata`, `io_rd`, `io_wr`) runs across the shee
 
 ## 1. Introduction
 
-Processor correctness cannot be established by inspecting waveforms alone; it requires systematic verification. This project therefore treats processor design as two equally weighted problems:
+You cannot judge a processor's correctness by looking at waveforms: it has more reachable states than anyone could inspect. This project therefore treats processor design as two equally weighted problems:
 
 1. **Build** a machine that implements a frozen instruction set exactly.
 2. **Prove** that it does. Run the same program on the design and on an independent reference model, print one line per retired instruction from each, and compare. The first line that differs identifies the faulty instruction and the cycle on which it went wrong.
