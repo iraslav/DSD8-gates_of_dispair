@@ -18,6 +18,7 @@
   <a href="https://hamadbijarani.github.io/projects/sem-7/dsd8-processor.html"><b>Project website</b></a> ·
   <a href="doc/schematics/DSD8_System_Schematic_A2.pdf"><b>Schematic (PDF)</b></a> ·
   <a href="doc/schematics/DSD8_Gate_Level_Schematics.pdf"><b>Gate-level schematics (PDF)</b></a> ·
+  <a href="https://gitdiagram.com/iraslav/DSD8-gates_of_dispair"><b>Interactive repository diagram (GitDiagram)</b></a> ·
   <a href="#getting-started"><b>Getting started</b></a>
 </p>
 
@@ -110,7 +111,7 @@ The CPU's I/O bus (`io_port`, `io_wdata`, `io_rd`, `io_wr`) runs across the shee
 15. [Key Takeaways, Challenges and Lessons Learned](#15-key-takeaways-challenges-and-lessons-learned)
 16. [Software Toolchain and Demos](#16-software-toolchain-and-demos)
 17. [Getting Started](#getting-started)
-18. [Repository Layout](#repository-layout)
+18. [Repository Layout](#repository-layout) (with the [interactive repository diagram](#interactive-repository-diagram))
 19. [References](#references)
 
 </details>
@@ -1154,6 +1155,18 @@ tools/, scripts/     assembler, reference simulators, test and benchmark runners
 nn/, cnn/            NN demo workloads
 .github/workflows/   CI
 ```
+
+### Interactive repository diagram
+
+<p align="center">
+  <a href="https://gitdiagram.com/iraslav/DSD8-gates_of_dispair"><img alt="Open the interactive diagram on GitDiagram" src="https://img.shields.io/badge/GitDiagram-open%20interactive%20diagram-7c3aed"></a>
+</p>
+
+**[Open the DSD-8 repository diagram on GitDiagram](https://gitdiagram.com/iraslav/DSD8-gates_of_dispair)** for a clickable map of this repository. It shows how the folders above fit together: the RTL, the testbenches, the tools, the demo workloads and the documentation. Click a box in the diagram to open the matching file or folder on GitHub.
+
+- GitDiagram generates the diagram automatically from the repository's file structure, so it shows the layout of the code, not the processor's hardware datapath. For the hardware, see the [System Schematic](#system-schematic) and [Module-by-Module Implementation](#2-module-by-module-implementation-and-gradual-integration).
+- The diagram is made the first time the link is opened and may take a short while. If it looks out of date after a large change, use the regenerate option on the GitDiagram page.
+- The same view works for any GitHub repository: replace `github.com` with `gitdiagram.com` in its address.
 
 ## References
 
