@@ -739,7 +739,7 @@ python3 scripts/make_figures.py                              # writes build/figu
 gtkwave build/figures/timing.vcd sim/dsd8_timing.gtkw        # processor view
 python3 scripts/run_waveform.py                              # writes build/waveform/dsd8_wave.vcd
 gtkwave build/waveform/dsd8_wave.vcd sim/dsd8_wave.gtkw      # accelerator view
-``` (see Figure 15)
+``` 
 
 [![GTKWave, timing demo](doc/images/gtkwave_timing.png)](doc/images/gtkwave_timing.png)
 
