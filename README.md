@@ -319,7 +319,30 @@ Reproducible script `gds/dsd8/yosys/synth_dsd8.ys`. Artifacts (also verified `ma
 
 *Figure 6. Yosys-synthesized `nn_mac_pipe` logic diagram.*
 
-**GDS-II** `dsd8_top` then uses Nix + LibreLane + sky130A `scripts/run_gds.sh`; final `gds/dsd8/final_gds/dsd8_top.gds`, `metrics.json`; DRC/LVS/antenna PASSED. Full GDS-II stage-by-stage commands in `GDS-II_GUIDE.md`. The GDS-II run (2 December) was made before the review fixes R1-R11 were applied to the RTL, so it must be re-run with `scripts/run_gds.sh` to reflect the current design. 
+### GDS-II layout (SkyWater 130 nm)
+
+The whole board top, `dsd8_top` (CPU, I/O bus, accelerator and board peripherals), was taken through a complete open-source ASIC flow: LibreLane with the SkyWater 130 nm PDK (`scripts/run_gds.sh`, configuration in `gds/dsd8/config.json`, stage-by-stage commands in `GDS-II_GUIDE.md`). The result is the chip layout `gds/dsd8/final_gds/dsd8_top.gds`, with its sign-off numbers in `metrics.json`.
+
+[![DSD-8 chip layout on SkyWater 130 nm](doc/images/gds_chip.png)](doc/images/gds_chip.png)
+
+*Figure 7. The DSD-8 chip layout on SkyWater 130 nm, metal layers 1 to 5, drawn from `dsd8_top.gds`. The yellow vertical and white horizontal stripes are the metal-4 and metal-5 power grid; the fine wiring between them connects the standard cells.*
+
+[![30 x 30 um zoom into the layout](doc/images/gds_detail.png)](doc/images/gds_detail.png)
+
+*Figure 8. A 30 x 30 µm zoom at the centre of the die: rows of standard cells (green diffusion, red polysilicon gates, purple local interconnect) wired together in metal 1 and metal 2.*
+
+| Result | Value |
+| --- | --- |
+| Die size | 562 x 573 µm (0.32 mm²) |
+| Standard cells | 14,637 logic cells (62,944 instances including fill, tap and decap cells); 44% core utilisation |
+| Clock target | 20 ns (50 MHz) |
+| Timing, typical corner (25 °C, 1.8 V) | +8.1 ns setup slack, no violations |
+| Timing, slow corner (100 °C, 1.6 V) | -3.4 ns worst setup slack: 40 paths miss 50 MHz in this corner |
+| Power, typical corner | 11.9 mW |
+| Routing | about 403 mm of wire and 71,267 vias |
+| Physical checks | 0 DRC errors (Magic and KLayout), 0 LVS errors, 0 antenna violations |
+
+The images are drawn straight from the GDS file by `python gds/render_gds.py`, which needs only NumPy and Pillow. The GDS-II run (2 December) was made before the review fixes R1-R11 were applied to the RTL, so it must be re-run with `scripts/run_gds.sh` to reflect the current design. 
 
 ---
 
@@ -336,9 +359,9 @@ The specification assigns the eleven frozen modules to three owners, so the team
 
 <table align="center">
 <tr>
-<td align="center"><img src="doc/team/areeb.jpg" width="160" alt="Areeb Ur Rehman Memon"><br><b>Areeb Ur Rehman Memon</b><br>A - Fetch and top level</td>
+<td align="center"><img src="doc/team/areeb.jpeg" width="160" alt="Areeb Ur Rehman Memon"><br><b>Areeb Ur Rehman Memon</b><br>A - Fetch and top level</td>
 <td align="center"><img src="doc/team/hamadullah.jpg" width="160" alt="Hamadullah Bijarani"><br><b>Hamadullah Bijarani</b><br>B - Datapath and accelerator</td>
-<td align="center"><img src="doc/team/sarang.jpg" width="160" alt="Sarang Haider Khoso"><br><b>Sarang Haider Khoso</b><br>C - Memory, I/O and control</td>
+<td align="center"><img src="doc/team/sarang.jpeg" width="160" alt="Sarang Haider Khoso"><br><b>Sarang Haider Khoso</b><br>C - Memory, I/O and control</td>
 </tr>
 </table>
 
@@ -440,7 +463,7 @@ The architecture is frozen by the specification and is identical for every team.
 
 <p align="center"><img src="doc/images/instruction_formats.png" alt="Instruction formats" width="700"></p>
 
-*Figure 7. Instruction formats.*
+*Figure 9. Instruction formats.*
 
 **Notation used in the formats and tables**
 
@@ -507,7 +530,7 @@ Neural-network inference is dominated by multiply-accumulate operations, and DSD
 
 <p align="center"><img src="doc/images/nn_accelerator.png" alt="NN accelerator datapath" width="800"></p>
 
-*Figure 8. NN accelerator datapath.*
+*Figure 10. NN accelerator datapath.*
 
 **Hardware** (`rtl/nn_accel.v`, `nn_mac_pipe.v`, `nn_act.v`, `nn_lut_rom.v`):
 
@@ -605,11 +628,11 @@ Instructions that need no memory or I/O skip states.
 
 ![DSD-8 block diagram](doc/images/block_diagram.png)
 
-*Figure 9. DSD-8 block diagram.*
+*Figure 11. DSD-8 block diagram.*
 
 ![Control-unit state machine; red transitions assert retire](doc/images/control_fsm.png)
 
-*Figure 10. Control-unit state machine; red transitions assert retire.*
+*Figure 12. Control-unit state machine; red transitions assert retire.*
 
 **Control-signal table** (F FETCH, D DECODE, E EXECUTE, M MEM_IO, WB WRITEBACK; `*` repeats while `io_ready = 0`):
 
@@ -656,7 +679,7 @@ Instructions that need no memory or I/O skip states.
 
 ![The ways input reaches DSD-8](doc/images/input_paths.png)
 
-*Figure 11. The ways input reaches DSD-8.*
+*Figure 13. The ways input reaches DSD-8.*
 
 ---
 
@@ -688,7 +711,7 @@ All six diagrams and the animation at the top of this page are drawn by [`script
 
 ![Whole timing_demo program](doc/images/wave_overview.png)
 
-*Figure 12. The whole `timing_demo` program, one box per clock cycle.*
+*Figure 14. The whole `timing_demo` program, one box per clock cycle.*
 
 | Cycle(s) | Instruction | States | Cycles |
 | --- | --- | --- | :-: |
@@ -719,13 +742,13 @@ gtkwave build/waveform/dsd8_wave.vcd sim/dsd8_wave.gtkw      # accelerator view
 
 [![GTKWave, timing demo](doc/images/gtkwave_timing.png)](doc/images/gtkwave_timing.png)
 
-*Figure 13. GTKWave showing the timing demo (`state`: 0 FETCH, 1 DECODE, 2 EXECUTE, 3 MEM_IO, 4 WRITEBACK, 5 HALTED). Screenshot of GTKWave on our machine (Icarus Verilog for Windows bundle).*
+*Figure 15. GTKWave showing the timing demo (`state`: 0 FETCH, 1 DECODE, 2 EXECUTE, 3 MEM_IO, 4 WRITEBACK, 5 HALTED). Screenshot of GTKWave on our machine (Icarus Verilog for Windows bundle).*
 
 [![GTKWave, accelerator demo](doc/images/gtkwave_nn.png)](doc/images/gtkwave_nn.png)
 
-*Figure 14. GTKWave showing the accelerator computing 3 x 4.*
+*Figure 16. GTKWave showing the accelerator computing 3 x 4.*
 
-Reading Figure 14:
+Reading Figure 16:
 
 1. `OUT 0x5F` with `0xA5` sets `unlocked`.
 2. `OUT 0x50` loads `a = 03`.
@@ -738,7 +761,7 @@ Reading Figure 14:
 
 ![LDI, ADD and CMP](doc/images/wave_alu.png)
 
-*Figure 15. LDI, ADD and CMP.*
+*Figure 17. LDI, ADD and CMP.*
 
 - **FETCH:** loads the IR and increments the PC.
 - **LDI:** writes `imm8` in WRITEBACK.
@@ -749,7 +772,7 @@ Reading Figure 14:
 
 ![BEQ taken, BNE not taken](doc/images/wave_branch.png)
 
-*Figure 16. BEQ taken, BNE not taken.*
+*Figure 18. BEQ taken, BNE not taken.*
 
 - **BEQ:** Z = 1, so `pc_load` fires and the PC jumps from `005` to `006`.
 - **BNE:** not taken, so `pc_en` stays low.
@@ -760,7 +783,7 @@ Branches never change the flags.
 
 ![ST and LD](doc/images/wave_mem.png)
 
-*Figure 17. ST and LD.*
+*Figure 19. ST and LD.*
 
 - **ST:** port 2 is switched to rd for the store data; `mem_we` pulses in MEM_IO, where ST retires.
 - **LD:** takes 5 cycles; the read data is selected in WRITEBACK.
@@ -769,7 +792,7 @@ Branches never change the flags.
 
 ![OUT and IN with io_ready stalls](doc/images/wave_io.png)
 
-*Figure 18. OUT and IN with io_ready stalls.*
+*Figure 20. OUT and IN with io_ready stalls.*
 
 - **OUT:** holds `io_wr`, the port and the data while SLOW_ECHO keeps `io_ready` low. Nothing commits until ready.
 - **IN:** writes R6 in the ready cycle itself.
@@ -780,7 +803,7 @@ Here OUT waited 6 extra cycles and IN waited 8.
 
 ![JMP and HLT](doc/images/wave_jmp.png)
 
-*Figure 19. JMP and HLT.*
+*Figure 21. JMP and HLT.*
 
 - **JMP:** loads `addr9` in EXECUTE.
 - **HLT:** retires in DECODE and reloads its own address, so the PC holds `00E` with `halted` high.
@@ -939,7 +962,7 @@ Across **2,000 programs** (seed 1, 257,330 retired instructions), our RTL matche
 
 <p align="center"><img src="doc/images/cpi_class.png" alt="CPI by instruction class" width="650"></p>
 
-*Figure 20. CPI by instruction class.*
+*Figure 22. CPI by instruction class.*
 
 | Class | Cycles |
 | --- | :-: |
@@ -955,7 +978,7 @@ A program's CPI is the mix-weighted mean of these. Measured from reset release t
 
 <p align="center"><img src="doc/images/cpi_programs.png" alt="Measured CPI per program" width="650"></p>
 
-*Figure 21. Measured CPI per program.*
+*Figure 23. Measured CPI per program.*
 
 ### Bottlenecks
 
@@ -978,7 +1001,7 @@ These gains are estimated from measured cycle counts; they have not been re-simu
 | Accelerator: auto-increment weight port, interleaved reads | about half the MAC bus traffic; up to 4 cycles saved per result |
 
 > [!NOTE]
-> The RTL synthesises with a generic Yosys flow but has not been placed and routed for a specific FPGA, so no clock frequency, area or power is reported. Data memory uses flip-flops, because a combinational read cannot map to block RAM.
+> The only physical numbers come from the SkyWater 130 nm ASIC layout in [Section 2](#gds-ii-layout-skywater-130-nm): a 0.32 mm² die that meets a 50 MHz clock in the typical corner and draws about 11.9 mW. That run predates the review fixes, and the design has not been placed and routed for an FPGA. Data memory uses flip-flops, because a combinational read cannot map to block RAM.
 
 ---
 
@@ -1040,7 +1063,7 @@ switches=0xa5 buttons=0x00 -> LEDs=0xa5 (10100101) 7-seg="A5"
 
 ![A switch change travelling through the processor](doc/images/wave_input.png)
 
-*Figure 22. A switch change travelling through the processor.*
+*Figure 24. A switch change travelling through the processor.*
 
 The switches change from `00` to `05` while the program is looping. The next `IN R1, 0x00` reads them in its MEM_IO cycle (`io_rd` and `io_ready` high, `rf_we` writes R1), `ADD` combines them with the buttons, and `OUT 0x02` changes the LEDs to `05` in its MEM_IO cycle. No part of the processor is told that the switches changed: the program simply reads them again on every pass of the loop.
 
@@ -1057,7 +1080,7 @@ An 11-instruction program unlocks the accelerator, computes 3 x 4 and writes `0x
 
 ![Accelerator speedup](doc/images/speedup.png)
 
-*Figure 23. Accelerator speedup (mean timed cycles, log scale). The labels give the factor against b0; against the shift-and-add baseline b1 the best variants are **22.7x** (Iris a4) and **14.3x** (CNN a2).*
+*Figure 25. Accelerator speedup (mean timed cycles, log scale). The labels give the factor against b0; against the shift-and-add baseline b1 the best variants are **22.7x** (Iris a4) and **14.3x** (CNN a2).*
 
 <details>
 <summary>Iris MLP cycle counts per variant</summary>
