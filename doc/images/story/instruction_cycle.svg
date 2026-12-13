@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 324" width="800" height="648" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Instruction cycle</title><desc id="desc">Fetch, Decode, Execute, Memory or I/O if needed, and Write back if required.</desc>
+<rect x="0.5" y="0.5" width="399" height="323" rx="10" fill="#ffffff" stroke="#d0d7de" />
+<rect x="14" y="12" width="43" height="43" rx="8" fill="#f6f8fa" stroke="#d0d7de" />
+<g transform="translate(25 23)"><path d="M9 5 V21 M9 7 C5 4 2 5 1 6 V20 C4 18 7 19 9 21 C12 19 15 18 18 20 V6 C15 5 12 4 9 7 Z" stroke="#57606a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="69" y="27" font-size="13" font-weight="600" fill="#24292f" text-anchor="start">Fetch</text>
+<text x="69" y="45" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">Retrieve the next command.</text>
+<text x="382" y="28" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">01</text>
+<path d="M35.5 58 V72 M31.5 67 L35.5 72 L39.5 67" stroke="#57606a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="14" y="77" width="43" height="43" rx="8" fill="#f6f8fa" stroke="#d0d7de" />
+<g transform="translate(25 88)"><path d="M1 8 V3 H6 M14 3 H19 V8 M19 14 V19 H14 M6 19 H1 V14 M4 11 H16" stroke="#57606a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="69" y="92" font-size="13" font-weight="600" fill="#24292f" text-anchor="start">Decode</text>
+<text x="69" y="110" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">Understand what the command means.</text>
+<text x="382" y="93" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">02</text>
+<path d="M35.5 123 V137 M31.5 132 L35.5 137 L39.5 132" stroke="#57606a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="14" y="142" width="43" height="43" rx="8" fill="#f6f8fa" stroke="#d0d7de" />
+<g transform="translate(25 153)"><path d="M5 5 H15 V15 H5 Z M8 1 V5 M12 1 V5 M8 15 V19 M12 15 V19 M1 8 H5 M1 12 H5 M15 8 H19 M15 12 H19 M8 8 H12 V12 H8 Z" stroke="#57606a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="69" y="157" font-size="13" font-weight="600" fill="#24292f" text-anchor="start">Execute</text>
+<text x="69" y="175" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">Perform the required operation.</text>
+<text x="382" y="158" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">03</text>
+<path d="M35.5 188 V202 M31.5 197 L35.5 202 L39.5 197" stroke="#57606a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="14" y="207" width="43" height="43" rx="8" fill="#f6f8fa" stroke="#d0d7de" />
+<g transform="translate(25 218)"><path d="M2 5 C2 1 18 1 18 5 S2 9 2 5 M2 5 V15 C2 19 18 19 18 15 V5 M2 10 C2 14 18 14 18 10" stroke="#57606a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="69" y="222" font-size="13" font-weight="600" fill="#24292f" text-anchor="start">Memory / I/O</text>
+<text x="69" y="240" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">Access stored data or external devices, if needed.</text>
+<text x="382" y="223" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">04</text>
+<path d="M35.5 253 V267 M31.5 262 L35.5 267 L39.5 262" stroke="#57606a" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="14" y="272" width="43" height="43" rx="8" fill="#f6f8fa" stroke="#d0d7de" />
+<g transform="translate(25 283)"><path d="M2 2 H15 L19 6 V19 H2 Z M6 2 V8 H14 V2 M6 19 V12 H15 V19" stroke="#57606a" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text x="69" y="287" font-size="13" font-weight="600" fill="#24292f" text-anchor="start">Write back</text>
+<text x="69" y="305" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">Save a result when required.</text>
+<text x="382" y="288" font-size="11" font-weight="400" fill="#57606a" text-anchor="end">05</text>
+</svg>

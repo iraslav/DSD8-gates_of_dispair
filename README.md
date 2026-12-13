@@ -32,6 +32,322 @@ DSD-8 is an 8-bit microprocessor built from eleven Verilog modules with frozen i
 
 Our additional hardware, a locked three-stage multiply-accumulate (MAC) accelerator, attaches to the I/O bus without changing the instruction set.
 
+### The DSD-8 Story: The Little Machine That Could Think
+
+*An adventure inside a microprocessor, from logic gates to artificial intelligence.*
+
+How can a tiny 8-bit processor without a multiplication instruction run a neural network? Follow the story of DSD-8 through eight short chapters to discover how its components work together, why we built our accelerator, and what it achieves.
+
+**Click any chapter below to unfold the story.** No background in digital system design is required.
+
+<details>
+<summary><b>Chapter 1: The impossible mission</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Imagine a microscopic city hidden inside a computer chip.
+
+There are no people, no cars, and no streets. Just thousands of tiny electronic gates communicating in the only language they understand: zeros and ones.
+
+This city is called **DSD-8**.
+
+One day, the city receives an unusual mission.
+
+Given four measurements of a mysterious Iris flower, it must figure out which of three species it belongs to.
+
+There is just one problem.
+
+DSD-8 is an incredibly simple machine. It has very little memory, works with eight bits of data at a time, and does not even have a multiplication instruction.
+
+How could something so simple accomplish a task associated with artificial intelligence?
+
+To find out, we must enter the city.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 2: A city that runs on a heartbeat</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Deep inside DSD-8, a clock begins ticking.
+
+*Tick. Tick. Tick.*
+
+Every component follows this rhythm.
+
+At the centre of the city sits the **Control Unit**, a tireless coordinator responsible for keeping everything organised.
+
+Beside it stands the **Instruction Memory**, a library containing up to 512 instructions.
+
+The **Program Counter** acts as a bookmark, keeping track of which instruction comes next.
+
+The first instruction arrives.
+
+```asm
+LDI R1, 5
+```
+
+The **Instruction Decoder**, the city's translator, examines the command.
+
+"Put the number five into register one."
+
+The Control Unit sends the necessary signals, and the number is stored.
+
+The bookmark moves forward. Another instruction arrives.
+
+```asm
+LDI R2, 5
+```
+
+The number five is stored in register two as well.
+
+The city is coming to life.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 3: The calculator and its eight drawers</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+The city's workshop contains eight small drawers named R0 through R7. These are its **Registers**.
+
+They keep important numbers within immediate reach.
+
+At the centre of the workshop stands the **Arithmetic Logic Unit (ALU)**, the city's mathematician.
+
+A new instruction arrives.
+
+```asm
+ADD R3, R1, R2
+```
+
+The ALU takes the two numbers, five and five, calculates their sum, and the result is written into drawer R3.
+
+Ten!
+
+<p align="center"><img src="doc/images/story/register_drawers.svg" alt="Eight registers, two inputs to the ALU and the result written back to R3" width="680"></p>
+
+*A simple addition taking place inside DSD-8.*
+
+The ALU also produces four indicator flags that record important information about the result: Zero (Z), Negative (N), Carry (C) and Overflow (V).
+
+These flags allow DSD-8 to make decisions later. A comparison instruction, for example, can set the Zero flag when two numbers are equal, and a conditional branch can use that flag to choose the next instruction.
+
+If two numbers are equal, follow one instruction. Otherwise, follow another.
+
+Suddenly, the city is doing more than arithmetic. It is following the logic of a program.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 4: The secret behind every instruction</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Every task in the city follows a carefully organised routine.
+
+<p align="center"><img src="doc/images/story/instruction_cycle.svg" alt="The five instruction-cycle steps: fetch, decode, execute, memory or I/O if needed, and write back if required" width="560"></p>
+
+Not every instruction requires every step. DSD-8 can also enter a separate halted state when its work is finished.
+
+Some tasks finish quickly. Others need to visit the city's warehouse, its **Data RAM**, which can store 256 bytes of information.
+
+Some must communicate with the outside world through the **I/O Bus**.
+
+Thousands of electronic signals work together, all synchronised by the ticking clock.
+
+Everything seems to be working perfectly.
+
+Until the flower classification task begins.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 5: The crisis</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Recognising the flower requires running a neural network.
+
+And neural networks demand multiplication.
+
+Lots of multiplication.
+
+The ALU looks at the problem.
+
+"I can add, subtract, compare and shift. But nobody ever taught me how to multiply directly."
+
+Of course, DSD-8 can calculate multiplication through a series of simpler instructions.
+
+For example, it could multiply three by four by adding three four times.
+
+```text
+3 + 3 + 3 + 3 = 12
+```
+
+A shift-and-add routine can do better, but even that requires many instructions when a neural network needs repeated multiplications and additions.
+
+The clock keeps ticking.
+
+The city is working hard, but progress is slow.
+
+What if, instead of forcing the ALU to do everything, we gave the city a specialist?
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 6: The mysterious locked laboratory</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Hidden behind the city's I/O network is a mysterious laboratory.
+
+Its door is locked.
+
+The processor's program sends a secret key, `0xA5`, to I/O port `0x5F`.
+
+The laboratory awakens.
+
+This is the **Neural Network Accelerator**, a specialist built specifically for mathematical operations used in artificial intelligence.
+
+The processor sends two numbers: three and four.
+
+```asm
+LDI R1, 0xA5
+OUT 0x5F, R1     ; Unlock the accelerator
+LDI R1, 1
+OUT 0x52, R1     ; Clear the accumulator
+LDI R1, 3
+OUT 0x50, R1     ; Send the first number
+LDI R1, 4
+OUT 0x51, R1     ; Send the second number and start a MAC
+IN  R3, 0x53     ; Read the low byte of the result
+```
+
+The accelerator multiplies them and accumulates the result.
+
+Twelve!
+
+But its real power lies in performing sequences of multiplications and additions efficiently, skipping unnecessary multiplication work involving zeros and using lookup tables for activation functions.
+
+When a requested result is not ready, the I/O handshake tells the processor to wait. When the answer is ready, the processor collects it.
+
+<p align="center"><img src="doc/images/story/accelerator_lab.svg" alt="The DSD-8 CPU sends operands to its neural-network accelerator and reads results through the I/O bus" width="680"></p>
+
+*The specialist accelerator communicates with the original processor through its existing I/O bus.*
+
+The original city has not been rebuilt. Its language has not changed.
+
+It has simply gained a powerful new specialist.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 7: The final test</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+The flower classification begins again.
+
+Numbers travel between registers, memory and the accelerator. Multiplications are performed. Results are accumulated. Activation functions are applied.
+
+Finally, the program selects its predicted flower species.
+
+But how much difference did the new laboratory actually make?
+
+<p align="center"><img src="doc/images/story/iris_benchmark.svg" alt="Iris mean cycles: 24,427 baseline and 1,078 accelerated, 22.7 times speedup; MNIST CNN speedup 14.3 times; Iris accuracy 95.65 percent" width="680"></p>
+
+The accelerated program finishes in about 4.4% of the original number of clock cycles.
+
+The project also reports **14.3x speedup** on its small MNIST CNN demo and **95.65% Iris test accuracy** (22 out of 23 test samples).
+
+These are real simulation results from our project, measured against DSD-8 running its own software shift-and-add baseline, not against a GPU or desktop CPU. The network was trained separately; DSD-8 performs inference.
+
+The little machine that did not even have a multiplication instruction can now execute neural-network inference remarkably more efficiently.
+
+See the [full benchmark results](#16-software-toolchain-and-demos) for the different software and hardware variants.
+
+</td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Chapter 8: The beauty of simplicity</b></summary>
+
+<table width="100%">
+<tr>
+<td>
+
+Zoom out from the city.
+
+The laboratory disappears. The drawers disappear. The library disappears.
+
+All that remains is a network of wires, registers, flip-flops and logic gates.
+
+None of those gates understands mathematics. None understands flowers. None understands artificial intelligence.
+
+Each performs an incredibly simple operation.
+
+Yet, when thousands of them are arranged in just the right way, something extraordinary emerges.
+
+A programmable machine capable of calculation, memory, decision-making and even neural-network inference.
+
+<p align="center"><img src="doc/images/gds_chip.png" alt="DSD-8 chip layout in the SkyWater 130 nm technology" width="600"></p>
+
+*From individual logic gates to a complete chip layout: the project's SkyWater 130 nm ASIC layout.*
+
+**That is the beauty of digital system design.**
+
+**That is DSD-8.**
+
+</td>
+</tr>
+</table>
+
+</details>
+
 ### DSD-8 in simple words
 
 A processor is a machine that reads a list of very small commands, one at a time, and carries each one out. DSD-8 does this with three kinds of storage and one calculator:

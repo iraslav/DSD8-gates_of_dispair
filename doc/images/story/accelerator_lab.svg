@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 184" width="680" height="368" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">CPU, I/O bus and neural network accelerator</title><desc id="desc">The CPU sends operands through the existing I/O bus to a specialist accelerator, then receives results.</desc>
+<rect x="0.5" y="0.5" width="339" height="183" rx="10" fill="#ffffff" stroke="#d0d7de" />
+<rect x="9" y="25" width="111" height="132" rx="9" fill="#eff6ff" stroke="#93c5fd" />
+<text x="64.5" y="44" font-size="12" font-weight="600" fill="#24292f" text-anchor="middle">DSD-8 CPU</text>
+<rect x="19" y="51" width="91" height="19" rx="3" fill="#dbeafe" stroke="none" />
+<text x="64.5" y="64" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">Control Unit</text>
+<rect x="19" y="75" width="91" height="19" rx="3" fill="#dbeafe" stroke="none" />
+<text x="64.5" y="88" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">Registers</text>
+<rect x="19" y="99" width="91" height="19" rx="3" fill="#dbeafe" stroke="none" />
+<text x="64.5" y="112" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">ALU</text>
+<rect x="19" y="123" width="91" height="19" rx="3" fill="#dbeafe" stroke="none" />
+<text x="64.5" y="136" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">Memory</text>
+<rect x="135" y="63" width="61" height="60" rx="6" fill="#f6f8fa" stroke="#d0d7de" />
+<text x="165.5" y="89" font-size="11" font-weight="400" fill="#24292f" text-anchor="middle">I/O</text>
+<text x="165.5" y="103" font-size="11" font-weight="400" fill="#24292f" text-anchor="middle">Bus</text>
+<path d="M120 77 H135 M196 77 H211 M130 73 L135 77 L130 81 M206 73 L211 77 L206 81" stroke="#2563eb" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M211 112 H196 M135 112 H120 M201 108 L196 112 L201 116 M125 108 L120 112 L125 116" stroke="#15803d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="211" y="25" width="120" height="132" rx="9" fill="#fffbeb" stroke="#fbbf24" />
+<text x="271" y="44" font-size="11" font-weight="600" fill="#24292f" text-anchor="middle">NN Accelerator</text>
+<rect x="222" y="54" width="98" height="24" rx="4" fill="#fef3c7" stroke="none" />
+<text x="271" y="70" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">Multiply</text>
+<rect x="222" y="86" width="98" height="24" rx="4" fill="#fef3c7" stroke="none" />
+<text x="271" y="102" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">Accumulate</text>
+<rect x="222" y="118" width="98" height="24" rx="4" fill="#fef3c7" stroke="none" />
+<text x="271" y="134" font-size="10" font-weight="400" fill="#24292f" text-anchor="middle">Activation</text>
+<text x="165" y="15" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">Send operands</text>
+<text x="165" y="176" font-size="10" font-weight="400" fill="#15803d" text-anchor="middle">Return results</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 272" width="800" height="544" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">DSD-8 benchmark results</title><desc id="desc">Iris baseline 24427 mean cycles, accelerated 1078 mean cycles, 22.7 times speedup. MNIST CNN speedup 14.3 times and Iris test accuracy 95.65 percent.</desc>
+<rect x="0.5" y="0.5" width="399" height="271" rx="10" fill="#ffffff" stroke="#d0d7de" />
+<text x="20" y="23" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">Actual DSD-8 Iris neural network benchmark</text>
+<text x="20" y="57" font-size="25" font-weight="700" fill="#15803d" text-anchor="start">22.7× speedup</text>
+<text x="20" y="82" font-size="10.5" font-weight="400" fill="#24292f" text-anchor="start">Original processor (shift-and-add)</text>
+<text x="380" y="82" font-size="11" font-weight="600" fill="#24292f" text-anchor="end">24,427 cycles</text>
+<rect x="20" y="91" width="360" height="19" rx="4" fill="#f6f8fa" stroke="none" />
+<rect x="20" y="91" width="360" height="19" rx="4" fill="#64748b" stroke="none" />
+<text x="20" y="134" font-size="10.5" font-weight="400" fill="#24292f" text-anchor="start">With accelerator</text>
+<text x="380" y="134" font-size="11" font-weight="600" fill="#24292f" text-anchor="end">1,078 cycles</text>
+<rect x="20" y="143" width="360" height="19" rx="4" fill="#f6f8fa" stroke="none" />
+<rect x="20" y="143" width="15.887337781962582" height="19" rx="3" fill="#15803d" stroke="none" />
+<path d="M20 182 H380" stroke="#d0d7de" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="20" y="203" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">MNIST CNN speedup</text>
+<text x="20" y="231" font-size="22" font-weight="600" fill="#24292f" text-anchor="start">14.3×</text>
+<text x="215" y="203" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">Iris test accuracy</text>
+<text x="215" y="231" font-size="22" font-weight="600" fill="#24292f" text-anchor="start">95.65%</text>
+<text x="20" y="257" font-size="10" font-weight="400" fill="#57606a" text-anchor="start">Simulation benchmarks vs. the software shift-and-add baseline.</text>
+</svg>
