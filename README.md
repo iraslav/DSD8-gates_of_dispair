@@ -801,7 +801,7 @@ This activity demonstrated a full hardware development cycle: interpret a frozen
 
 **[Watch the project's video on YouTube](https://www.youtube.com/watch?v=9fCVmxet57M)** · [Project website](https://hamadbijarani.github.io/projects/sem-7/dsd8-processor.html)
 
-The course requires a 5-10 minute explanation of the system and key results. The repository's existing video URL is retained. **The currently linked video is 10 minutes 41 seconds, exceeding the stated 10-minute maximum by 41 seconds.** Trim at least 41 seconds (preferably target 8–9 minutes) before final assessment. Its runtime was checked on YouTube; this report does not independently validate every spoken claim. The following is an eight-minute recording/checklist, not the existing video's timestamps. Each member should explain their own contribution in clear language.
+The course requires a 5-10 minute explanation of the system and key results. The repository's existing video URL is retained. Its duration and contents have not been independently verified in this report revision. The following is an eight-minute recording/checklist, not a claim about the uploaded video's timestamps. Each member should explain their own contribution in clear language.
 
 | Suggested time | Visual / demonstration | Explain |
 | --- | --- | --- |
